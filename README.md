@@ -4,6 +4,7 @@
 
 **An Open-Source Flagship Computational Camera & Cinema Colorist Studio for Android**
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](LICENSE)
 [![Android MinSDK](https://img.shields.io/badge/Min%20SDK-26%20(Android%208.0)-3DDC84?style=flat-square&logo=android&logoColor=white)](https://developer.android.com/about/versions/oreo)
 [![Target SDK](https://img.shields.io/badge/Target%20SDK-36-3DDC84?style=flat-square&logo=android&logoColor=white)](https://developer.android.com/sdk)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.3.20-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org)
@@ -14,6 +15,42 @@
 Built from the ground up with **Android Camera2**, **OpenGL ES 3.0** (`GL_TEXTURE_3D` LUTs & unified live/offline shaders), **multi-frame computational burst fusion**, and a tactile **Jetpack Compose** flagship UI.
 
 </div>
+
+---
+
+## Screenshots
+
+*Captured live on Redmi Note 11 Pro (`2201116TG` / `viva`) running Android 13 / HyperOS.*
+
+<table>
+  <tr>
+    <td align="center" width="20%">
+      <img src="docs/screenshots/viewfinder-auto-plus.jpg" width="180" alt="AUTO+ Viewfinder" />
+      <br />
+      <sub><b>AUTO+ Viewfinder</b><br/>Live RGB+Luma histogram, 5 lenses (<code>0.6x</code>–<code>Front</code>), IMU leveler</sub>
+    </td>
+    <td align="center" width="20%">
+      <img src="docs/screenshots/pro-manual-dial.jpg" width="180" alt="Pro Rotary Dial" />
+      <br />
+      <sub><b>PRO Manual Dials</b><br/>Tactile rotary ISO/Shutter/MF/WB/EV control & crosshair</sub>
+    </td>
+    <td align="center" width="20%">
+      <img src="docs/screenshots/colorist-presets.jpg" width="180" alt="Colorist Presets" />
+      <br />
+      <sub><b>Colorist & Presets</b><br/>14 film/cinema looks, Tune sliders & 3D LUT Colorist</sub>
+    </td>
+    <td align="center" width="20%">
+      <img src="docs/screenshots/cinema-video-deck.jpg" width="180" alt="Cinema Video Deck" />
+      <br />
+      <sub><b>Cinema Video & Deck</b><br/><code>24p</code>/<code>1080p</code>/<code>4K</code>, 180° shutter rule, Audio VU dB meter</sub>
+    </td>
+    <td align="center" width="20%">
+      <img src="docs/screenshots/hardware-diagnostics.jpg" width="180" alt="Sensor Hardware Diagnostics" />
+      <br />
+      <sub><b>Sensor Diagnostics</b><br/>Live HAL capability probe & physical camera ID inspection</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -60,11 +97,22 @@ Camera 2.0 delivers **100% WYSIWYG parity** between the live viewfinder, Cinema 
 - **Precision Optics & Mechanics**: Tactile rotary parameter dials (`ProRotaryDial`), **Split AE/AF** independent metering reticles, **A → B Focus Pull** rack focus automation, **Intervalometer** (`OFF / 2S / 5S / 10S / 30S` × `5 / 10 / 20 / ∞` shots), **MFSR Super-Resolution Zoom**, **2-Axis IMU Horizon Leveler** (`SensorOrientationManager`), composition grids (`3x3`, `Phi`, `1:1`, `+`), volume shutter, and selfie screen flash.
 - **Gallery Studio (`GalleryStudioScreen`)**: Re-open any `DCIM/Camera 2.0` photo to re-grade presets, curves, wheels, and LUTs with **Undo / Redo**, native share, and MediaStore deletion.
 
-### Multi-Lens & Xiaomi / Redmi / MediaTek Hardware Support
+---
+
+## Multi-Lens & Hardware Compatibility
+
 - **Automatic Lens Discovery (`CameraDeviceEnumerator`)**: Discovers and classifies `ULTRA_WIDE` (`0.6x`), `WIDE` (`1x`), lossless in-sensor `2x` crop, `TELEPHOTO`, `MACRO`, `FRONT`, and `EXTERNAL` cameras with focal-length deduplication.
 - **Dedicated Xiaomi & MediaTek Tuning (`XiaomiCameraProfile`)**:
-  - Verified on **Redmi Note 11 Pro** (`2201116TG` / `viva`, MediaTek Helio G96 + 108MP Samsung ISOCELL HM2): unlocks `0.6x` Ultra-Wide (`ID 2`), `1x` Main (`ID 0`), `2x`, `Macro` (`ID 3`), and `Front` (`ID 1`) while cleanly filtering depth-only helper sensors (`ID 4` and vendor auxiliary IDs `>= 20`).
-  - Protects `COLOR_CORRECTION_MODE` during AWB on MediaTek HALs (preventing pink/magenta resets), enables `CONTROL_AE_ANTIBANDING_MODE_AUTO`, `TONEMAP_MODE_HIGH_QUALITY`, `SHADING_MODE`, `HOT_PIXEL_MODE`, `CONTROL_SCENE_MODE_DISABLED`, and pixel-binned `12MP` (`4000x3000`) / optional full high-res `108MP` capture selection.
+  - Protects `COLOR_CORRECTION_MODE` during AWB on MediaTek HALs (preventing pink/magenta matrix resets), enables `CONTROL_AE_ANTIBANDING_MODE_AUTO`, `TONEMAP_MODE_HIGH_QUALITY`, `SHADING_MODE`, `HOT_PIXEL_MODE`, `CONTROL_SCENE_MODE_DISABLED`, and pixel-binned `12MP` (`4000x3000`) / optional high-resolution `108MP` capture selection.
+
+### Verified Device Profile: Redmi Note 11 Pro (`2201116TG` / `viva`)
+| Camera ID | Sensor Role | Optics / Eq. Focal | HAL Level | Raw DNG | Handling in Camera 2.0 |
+| :---: | :--- | :--- | :--- | :---: | :--- |
+| **`0`** | Main Wide (`s5khm2sd` 108MP binned 12MP) | `6.04mm` · `25mm eq` · `f/1.9` | `FULL` | Yes | Discovered as `1x` + virtual `2x` crop |
+| **`1`** | Front (`hi1634q` 16MP binned) | `3.50mm` · `26mm eq` | `FULL` | Yes | Discovered as `Front` + screen flash |
+| **`2`** | Ultra-Wide (`ov8856` 8MP) | `1.65mm` · `14mm eq` | `FULL` | Yes | Probed & discovered as `0.6x` |
+| **`3`** | Macro (`gc02m1` 2MP) | `2.02mm` · `25mm eq` | `LIMITED` | Yes | Probed & discovered as `Macro` |
+| **`4`** | Depth Helper (`ov02b1b` 2MP) | `2.00mm` · Fixed | `LIMITED` | — | Automatically filtered out |
 
 ---
 
@@ -119,21 +167,26 @@ app/src/
 | **Camera & Graphics** | Android Camera2 API, OpenGL ES 3.0 (`GL_TEXTURE_3D`), `MediaRecorder`, `DngCreator`, `ExifInterface` |
 | **Testing** | JUnit 4 (`4.13.2`), `kotlinx-coroutines-test` (`1.9.0`) |
 
+### Runtime Permissions
+- `CAMERA` — Camera2 sensor access and live viewfinder streaming
+- `RECORD_AUDIO` — Cinema Video microphone capture and live `AudioLevelMeter` dB monitoring
+- `READ_MEDIA_IMAGES` / `READ_MEDIA_VIDEO` (or `READ_EXTERNAL_STORAGE` ≤ API 32, `WRITE_EXTERNAL_STORAGE` ≤ API 28) — `DCIM/Camera 2.0` gallery access
+
 ---
 
 ## Getting Started
 
 ### Prerequisites
-- **JDK 17+** (tested with OpenJDK 21 & Java 17 compatibility target)
+- **JDK 17+** (tested with OpenJDK 21 targeting Java 17 bytecode)
 - **Android SDK** with Platform API 36 installed
 - A physical Android device with Camera2 (`FULL` or `LEVEL_3` recommended for full manual exposure & `RAW_SENSOR` DNG support)
 
-### Build & Run Unit Tests
+### Build, Test & Install
 ```bash
 git clone https://github.com/canmertdogan/Camera-2.git
 cd Camera-2
 
-# Run all JVM unit tests
+# Run all 37 JVM unit tests
 ./gradlew testDebugUnitTest --console=plain
 
 # Build debug APK
@@ -156,6 +209,12 @@ All pure-Kotlin math, burst alignment, AEB exposure fusion, 3D `.cube` LUT parsi
 Contributions, device-specific Camera2 HAL profiles, `.cube` LUT presets, and shader optimizations are welcome!
 
 1. Fork the repository and create a feature branch (`git checkout -b feature/device-profile`).
-2. Keep shared OpenGL ES 3.00 shaders valid on strict mobile GPUs (e.g., ARM Mali) and mirror tone changes in `CpuFallbackProcessor`.
+2. Keep shared OpenGL ES 3.00 shaders compliant on strict mobile GPUs (e.g., ARM Mali — avoid reserved GLSL keywords like `active`) and mirror tone changes in `CpuFallbackProcessor`.
 3. Verify changes with `./gradlew assembleDebug testDebugUnitTest`.
 4. Open a Pull Request describing your changes and tested device hardware.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).
